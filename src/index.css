@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  --bg-app: #F6F5F1;
+  --bg-panel: #FFFFFF;
+  --bg-surface: #FAF9F6;
+  --bg-elevated: #F3F0E8;
+  --bg-hover: #EFECE4;
+  --bg-active: #E6E2D6;
+  --bg-stage: #0D0E11;
+  --border-subtle: #E5E1D8;
+  --border-strong: #CFC9BC;
+  --border-focus: #3D5245;
+  --text-primary: #1F2421;
+  --text-secondary: #4B524D;
+  --text-muted: #6E736F;
+  --accent-primary: #1F2421;
+  --accent-primary-fg: #F6F5F1;
+  --accent-loop: #4C6B53;
+  --accent-loop-bg: rgba(82, 107, 86, 0.16);
+  --accent-playhead: #1F2421;
+  --accent-danger: #8A4444;
+  --accent-danger-bg: #F7ECEC;
+  --accent-danger-border: #E5D5D5;
+  --accent-warn: #7A5928;
+  --accent-warn-bg: #F6EFE2;
+  --accent-solo: #2F4234;
+  --accent-solo-bg: #E9EFE6;
+  --accent-solo-border: #B9C8BA;
+  --accent-grid: #6E736F;
+  --clip-bg: #E9EDE6;
+  --clip-border: rgba(31, 36, 33, 0.16);
+  --clip-selected-ring: #1F2421;
+  --clip-text: #1F2421;
+  --waveform-fill: rgba(31, 36, 33, 0.44);
+  --waveform-dim: rgba(31, 36, 33, 0.18);
+  --meter-bg: #EFECE4;
+  --meter-rms: #526B56;
+  --meter-mid: #80A083;
+  --meter-warn: #C49A45;
+  --meter-clip: #C9645B;
+  --meter-peak: #1F2421;
+  --scrollbar-track: #EFECE4;
+  --scrollbar-thumb: #CFC9BC;
+}
+
+[data-theme="dark"] {
+  --bg-app: #121316;
+  --bg-panel: #1A1C21;
+  --bg-surface: #16181D;
+  --bg-elevated: #23262D;
+  --bg-hover: #2B2F38;
+  --bg-active: #343946;
+  --bg-stage: #0D0E11;
+  --border-subtle: #2D313A;
+  --border-strong: #414754;
+  --border-focus: #7CA387;
+  --text-primary: #E8EAF0;
+  --text-secondary: #BCC2CF;
+  --text-muted: #949AA8;
+  --accent-primary: #E8EAF0;
+  --accent-primary-fg: #121316;
+  --accent-loop: #7CA387;
+  --accent-loop-bg: rgba(124, 163, 135, 0.2);
+  --accent-playhead: #F2B863;
+  --accent-danger: #E07A74;
+  --accent-danger-bg: rgba(224, 122, 116, 0.14);
+  --accent-danger-border: rgba(224, 122, 116, 0.35);
+  --accent-warn: #E2B86B;
+  --accent-warn-bg: rgba(226, 184, 107, 0.14);
+  --accent-solo: #A5D1AE;
+  --accent-solo-bg: rgba(124, 163, 135, 0.18);
+  --accent-solo-border: rgba(124, 163, 135, 0.42);
+  --accent-grid: #949AA8;
+  --clip-bg: #252A33;
+  --clip-border: rgba(232, 234, 240, 0.14);
+  --clip-selected-ring: #E8EAF0;
+  --clip-text: #E8EAF0;
+  --waveform-fill: rgba(232, 234, 240, 0.56);
+  --waveform-dim: rgba(232, 234, 240, 0.2);
+  --meter-bg: #23262D;
+  --meter-rms: #6F9B7B;
+  --meter-mid: #8DB898;
+  --meter-warn: #D9AE57;
+  --meter-clip: #E07A74;
+  --meter-peak: #E8EAF0;
+  --scrollbar-track: #16181D;
+  --scrollbar-thumb: #343946;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+  }
+
+  input[type="range"] {
+    accent-color: var(--border-focus);
+  }
+
+  * {
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    scrollbar-width: thin;
+  }
+}
