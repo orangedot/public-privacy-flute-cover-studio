@@ -4,7 +4,7 @@ A quiet, browser-based rehearsal and collage studio inspired by **Brigitta Munte
 
 Open the studio directly in your browser with no account required:
 
-**Open Studio:** https://flute-chain-sync.steffen-klaue.workers.dev
+**Open Studio:** https://flute-chain-sync.orangedot.workers.dev
 
 ---
 
@@ -23,7 +23,12 @@ This studio lets you:
 
 ## Getting Started
 
-When you open the studio for the first time, it prepares a short three-part demo ensemble so you can press **Space** right away to hear and see how tracks, stage layouts, and automation work together.
+When you open the studio for the first time, it starts as an empty workspace with **Quick-Start cards** so you can immediately:
+
+- **Record Flute Overdub** with headphone monitoring, count-in metronome, and latency calibration.
+- **Import Audio / Video / Image** files directly from your computer onto new tracks.
+- **Import Final Cut Pro (`.fcpxml`)** timelines and relink local media.
+- **Start Shared Rehearsal Room** to collaborate live or invite watch-only guests.
 
 Everything you record or import stays locally on your device for instant playback and scrubbing—nothing is uploaded unless you explicitly create a shared room.
 

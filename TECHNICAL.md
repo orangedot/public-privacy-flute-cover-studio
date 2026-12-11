@@ -2,7 +2,7 @@
 
 > Looking for the composer & musician guide? See [README.md](README.md).
 
-**Live Deployment:** https://flute-chain-sync.steffen-klaue.workers.dev
+**Live Deployment:** https://flute-chain-sync.orangedot.workers.dev
 
 ---
 
@@ -16,7 +16,7 @@
 ### 2. Sample-Accurate Audio Engine & Proportional Video Sync (`src/engine/studioEngine.ts`, `src/engine/audioBufferCache.ts`)
 - **Decoupled Web Audio Graph:** Audio is decoded from local blobs into `AudioBuffer` instances and scheduled via `AudioBufferSourceNode` → clip `GainNode` (equal-power `fadeIn` / `fadeOut` curves) → track `GainNode` (volume × mute/solo) → `StereoPannerNode` → master `GainNode` → `AudioContext.destination` + export/analysis taps.
 - **Memory-Safe LRU + Chunked Decoding:** Caches decoded PCM in an LRU cache capped at ~`150 MB`, with 30-second chunked RIFF/WAV and long-track decoding to prevent OOM on large sessions.
-- **Hardware Clock Transport & Safari Persistence:** Transport time is anchored directly to `AudioContext.currentTime`. Media blobs are stored in `OPFS` with a Safari-safe `ArrayBuffer`-backed IndexedDB fallback (`flute-chain-blobs-db`), plus fast WebCodecs H.264/AAC (`mp4-muxer`) or VP8/Opus (`webmMuxer.ts`) demo synthesis on first load.
+- **Hardware Clock Transport & Safari Persistence:** Transport time is anchored directly to `AudioContext.currentTime`. Media blobs are stored in `OPFS` with a Safari-safe `ArrayBuffer`-backed IndexedDB fallback (`flute-chain-blobs-db`). Fresh workspaces boot empty with interactive Quick-Start cards rather than synthetic demo seeding.
 - **Glitch-Free Video Frame Sync:** `<video>` elements remain muted (`video.muted = true`) as frame textures for `compositor.ts`, using proportional `playbackRate` drift steering (`<15 ms` steady, `15–250 ms` proportional steer, `>=250 ms` single seek) and a per-clip last-frame fallback canvas to prevent black flashes while seeking.
 
 ### 3. Pro-Grade Acoustic Flute Overdub Suite (`src/components/AddTakeModal.tsx`, `src/engine/recorderEngine.ts`)
@@ -92,6 +92,7 @@
 │   │   ├── ImportFcpxmlModal.tsx
 │   │   ├── Inspector.tsx
 │   │   ├── Monitor.tsx
+│   │   ├── QuickStartCards.tsx
 │   │   ├── ShareRoomModal.tsx
 │   │   ├── ShortcutsModal.tsx
 │   │   └── Timeline.tsx
@@ -105,7 +106,6 @@
 │   │   ├── history.ts
 │   │   ├── nleFeatures.test.ts
 │   │   ├── recorderEngine.ts / .test.ts
-│   │   ├── seedGenerator.ts
 │   │   ├── studioEngine.ts
 │   │   ├── waveform.ts
 │   │   └── webmMuxer.ts
